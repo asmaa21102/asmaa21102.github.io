@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>بوتيك لمسة — بوت محل ملابس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+:root { --rose: #9c3d5c; --gold: #c39a5f; --ink: #2b1d24; --muted: #7a6870; --ivory: #faf6f3; --line: #eadfe0; --card: #fff; --tg: #e9e4e6; --tgblue: #3a8bd4; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--ivory); color: var(--ink); font: 16px/1.75 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif; }
+[dir=ltr] body { font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+.top { position: sticky; top: 0; z-index: 9; background: color-mix(in srgb, var(--ivory) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 12px; height: 60px; }
+.top b { flex: 1; }
+.btn { display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); font-weight: 600; font-size: 14px; }
+.btn.primary { background: var(--rose); border-color: var(--rose); color: #fff; }
+.hero { padding: 34px 0 6px; }
+.hero h1 { margin: 0; font-size: clamp(28px, 4vw, 40px); line-height: 1.25; }
+.hero h1 span { color: var(--rose); }
+.hero p { margin: 8px 0 0; color: var(--muted); max-width: 720px; }
+.grid { display: grid; grid-template-columns: 1fr 400px; gap: 28px; align-items: start; padding: 26px 0 10px; }
+.side h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 22px; color: var(--rose); }
+.side h2::before { content: ''; width: 6px; height: 22px; border-radius: 3px; background: var(--gold); }
+.roles { display: grid; gap: 10px; margin-bottom: 26px; }
+.role { display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 14px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); text-align: start; transition: border-color .2s, transform .2s; }
+.role:hover { transform: translateY(-1px); }
+.role.on { border-color: var(--rose); box-shadow: 0 0 0 3px color-mix(in srgb, var(--rose) 15%, transparent); }
+.role i { font-style: normal; font-size: 26px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--ivory); }
+.role b { display: block; }
+.role span { color: var(--muted); font-size: 14px; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.fact { padding: 14px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--gold); }
+.fact b { display: block; font: 700 28px/1.1 'Inter', sans-serif; color: var(--rose); }
+.fact span { color: var(--muted); font-size: 13px; }
+.notes { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.notes li { padding: 12px 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); font-size: 14px; }
+.notes li b { color: var(--rose); }
+/* phone */
+.phone { position: sticky; top: 76px; border-radius: 30px; background: #241a1f; padding: 10px; box-shadow: 0 30px 60px -30px rgba(156,61,92,.55); }
+.chat-head { display: flex; align-items: center; gap: 10px; padding: 6px 8px 10px; color: #fff; }
+.chat-head .av { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--rose), var(--gold)); font-size: 20px; }
+.chat-head small { display: block; color: #c8b6bd; font-size: 12px; line-height: 1.3; }
+.chat-head b { flex: 1; line-height: 1.3; }
+.chat-head button { background: none; border: 0; color: #c8b6bd; font-size: 13px; }
+.chat { height: 470px; overflow-y: auto; padding: 12px 10px; background: var(--tg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='2' cy='2' r='1.2' fill='%23d6cdd0'/%3E%3C/svg%3E"); display: flex; flex-direction: column; gap: 7px; border-radius: 20px 20px 0 0; }
+.msg { max-width: 88%; padding: 7px 11px; border-radius: 14px; font-size: 14px; line-height: 1.6; white-space: pre-line; animation: in .3s both; overflow-wrap: anywhere; }
+.msg.bot { align-self: flex-end; background: #fff; border-start-end-radius: 4px; }
+.msg.me { align-self: flex-start; background: #e1f7d5; border-start-start-radius: 4px; }
+[dir=ltr] .msg.bot { align-self: flex-start; } [dir=ltr] .msg.me { align-self: flex-end; }
+.msg.sys { align-self: center; background: rgba(40,25,32,.45); color: #fff; font-size: 12px; padding: 3px 12px; border-radius: 99px; }
+.msg.typing { color: var(--muted); font-style: italic; }
+.msg b { font-weight: 700; }
+.ikb { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 6px; }
+.ikb button { padding: 6px 4px; border-radius: 9px; border: 0; background: #f1e9ec; color: var(--rose); font-size: 12.5px; font-weight: 600; }
+.ikb button:disabled { opacity: .45; cursor: default; }
+.ikb button.wide { grid-column: 1 / -1; }
+.file { display: flex; gap: 10px; align-items: center; }
+.file i { font-style: normal; width: 40px; height: 40px; border-radius: 50%; background: #1f9d55; color: #fff; display: grid; place-items: center; font-size: 18px; }
+.file small { display: block; color: var(--muted); font-size: 12px; }
+.voice { display: flex; align-items: center; gap: 8px; min-width: 190px; }
+.voice i { font-style: normal; width: 30px; height: 30px; border-radius: 50%; background: var(--tgblue); color: #fff; display: grid; place-items: center; font-size: 12px; }
+.voice em { flex: 1; height: 18px; background: repeating-linear-gradient(90deg, var(--tgblue) 0 2px, transparent 2px 5px); mask: linear-gradient(90deg, #000 0, #0006 100%); border-radius: 3px; }
+.pic { width: 210px; border-radius: 10px; display: block; margin-bottom: 4px; }
+.suggest { display: flex; gap: 6px; overflow-x: auto; padding: 8px 10px 4px; background: #fff; scrollbar-width: none; }
+.suggest button { flex: none; padding: 4px 11px; border-radius: 99px; border: 1px solid var(--line); background: var(--ivory); font-size: 12.5px; white-space: nowrap; }
+.input { display: flex; gap: 6px; padding: 6px 10px 8px; background: #fff; }
+.input input { flex: 1; min-width: 0; height: 38px; border-radius: 99px; border: 1px solid var(--line); padding: 0 14px; font: inherit; font-size: 14px; }
+.input button { width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--tgblue); color: #fff; }
+.rkb { display: grid; gap: 4px; padding: 6px 8px 10px; background: #f3eef0; border-radius: 0 0 20px 20px; }
+.rkb div { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; }
+.rkb button { padding: 8px 4px; border-radius: 9px; border: 0; background: #fff; font-size: 13px; box-shadow: 0 1px 0 #0001; }
+@keyframes in { from { opacity: 0; transform: translateY(6px); } }
+.foot { margin-top: 40px; padding: 22px 0 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .phone { position: static; order: -1; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><b data-t="brand"></b><button class="btn" id="lang">EN</button><button class="btn primary" id="reset" data-t="reset"></button></div></header>
+<main class="wrap">
+  <div class="hero"><h1 data-t="h1"></h1><p data-t="lead"></p></div>
+  <div class="grid">
+    <div class="side">
+      <h2 data-t="roles_h"></h2>
+      <div class="roles" id="roles"></div>
+      <div class="facts">
+        <div class="fact"><b>4</b><span data-t="f1"></span></div>
+        <div class="fact"><b>12</b><span data-t="f2"></span></div>
+        <div class="fact"><b>21</b><span data-t="f3"></span></div>
+      </div>
+      <ul class="notes">
+        <li data-t="n1"></li><li data-t="n2"></li><li data-t="n3"></li><li data-t="n4"></li>
+      </ul>
+    </div>
+    <div class="phone">
+      <div class="chat-head"><span class="av">👗</span><b>بوتيك لمسة<small id="status">bot</small></b><button id="who"></button></div>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <div class="suggest" id="suggest"></div>
+      <form class="input" id="form"><input id="text" autocomplete="off" placeholder="اكتبي رسالة…" /><button aria-label="send">➤</button></form>
+      <div class="rkb" id="rkb"></div>
+    </div>
+  </div>
+  <p class="foot" data-t="foot"></p>
+</main>
+<script>
+/* ---------------- page language (the bot itself speaks Arabic, like the real one) ---------------- */
+const T = {
+  ar: { brand: 'بوتيك لمسة · بوت تيليجرام', reset: 'ابدأ من جديد', h1: 'بوت <span>لمحل ملابس</span> يفهم الزبون والموظف والمديرة',
+    lead: 'جرّب البوت من الهاتف على اليمين: اختر دورًا، ثم استخدم الأزرار أو اكتب رسالة. كل دور يرى قوائم وصلاحيات مختلفة، تمامًا كما في البوت الحقيقي.',
+    roles_h: 'جرّب بعيون', f1: 'صلاحيات منفصلة', f2: 'جدولًا في قاعدة البيانات', f3: 'اختبارًا آليًا',
+    n1: '<b>الأمان:</b> النموذج اللغوي يختار نوع العملية فقط، والصلاحية يقررها الكود. جرّب كزبونة أن تسأل عن الأرباح.',
+    n2: '<b>الموافقات:</b> تعديل السعر من الموظف يذهب للمديرة لتوافق عليه. جرّبه ثم بدّل للمديرة.',
+    n3: '<b>الفواتير:</b> صورة فاتورة البضاعة تتحول إلى أسطر تُراجَع قبل إضافتها للمخزن.',
+    n4: '<b>الخصوصية:</b> الوجوه تُغطّى وبيانات الموقع تُحذف من الصور قبل تحليلها.',
+    foot: 'نسخة تجريبية تعمل في المتصفح ببيانات وهمية: الردود مأخوذة من منطق البوت الحقيقي (Python · python-telegram-bot)، ولا تُرسل أي رسالة إلى تيليجرام.',
+    r: { manager: ['المديرة', 'الأرقام والأرباح والموافقات وكشوف Excel'], employee: ['موظف', 'البيع والمخزن والطلبيات وصور الفواتير'], old: ['زبونة قديمة', 'تعيد آخر طلبية بكبسة وتعرف مقاسها'], new: ['زبونة جديدة', 'تبحث وتطلب بالكتابة أو بالصوت'], guest: ['زائرة', 'تتفرّج على البضاعة والعروض'] } },
+  en: { brand: 'Lamsa Boutique · Telegram bot', reset: 'Start over', h1: 'A <span>clothing-shop</span> bot for customers, staff and the owner',
+    lead: 'Try the bot on the phone: pick a role, then use the buttons or type a message. Each role sees different menus and permissions, just like the real bot. The bot itself speaks Arabic.',
+    roles_h: 'Try it as', f1: 'separate roles', f2: 'database tables', f3: 'automated tests',
+    n1: '<b>Security:</b> the language model only picks the action; the code decides who may do it. As a customer, ask about profits.',
+    n2: '<b>Approvals:</b> a price change by an employee goes to the owner. Try it, then switch to the owner.',
+    n3: '<b>Invoices:</b> a photo of a supplier invoice becomes lines you check before they enter stock.',
+    n4: '<b>Privacy:</b> faces are blurred and location data removed from photos before analysis.',
+    foot: 'A browser demo with made-up data: replies follow the real bot’s logic (Python · python-telegram-bot); nothing is sent to Telegram.',
+    r: { manager: ['Owner', 'numbers, profits, approvals, Excel reports'], employee: ['Employee', 'sales, stock, orders, invoice photos'], old: ['Returning customer', 'reorders in one tap, size remembered'], new: ['New customer', 'searches and orders by text or voice'], guest: ['Visitor', 'browses products and offers'] } },
+  tr: { brand: 'Lamsa Butik · Telegram botu', reset: 'Baştan başla', h1: 'Müşteri, çalışan ve yönetici için <span>giyim mağazası</span> botu',
+    lead: 'Botu telefonda dene: bir rol seç, sonra düğmeleri kullan ya da mesaj yaz. Her rol, gerçek bottaki gibi farklı menü ve yetkiler görür. Bot Arapça konuşur.',
+    roles_h: 'Şu rolle dene', f1: 'ayrı yetki', f2: 'veritabanı tablosu', f3: 'otomatik test',
+    n1: '<b>Güvenlik:</b> dil modeli yalnızca işlemi seçer; yetkiye kod karar verir. Müşteri olarak kârı sor.',
+    n2: '<b>Onaylar:</b> çalışanın fiyat değişikliği yöneticinin onayına gider. Dene, sonra yöneticiye geç.',
+    n3: '<b>Faturalar:</b> tedarikçi faturasının fotoğrafı, stoğa girmeden önce kontrol edilen satırlara dönüşür.',
+    n4: '<b>Gizlilik:</b> analizden önce yüzler bulanıklaştırılır, konum bilgisi silinir.',
+    foot: 'Sahte verilerle tarayıcıda çalışan demo: yanıtlar gerçek botun mantığını izler (Python · python-telegram-bot); Telegram’a hiçbir şey gönderilmez.',
+    r: { manager: ['Yönetici', 'rakamlar, kâr, onaylar, Excel raporları'], employee: ['Çalışan', 'satış, stok, siparişler, fatura fotoğrafları'], old: ['Eski müşteri', 'tek dokunuşla tekrar sipariş'], new: ['Yeni müşteri', 'yazarak ya da sesle arar ve sipariş verir'], guest: ['Ziyaretçi', 'ürünlere ve kampanyalara bakar'] } },
+};
+const LANGS = ['ar', 'en', 'tr'];
+let lang = new URLSearchParams(location.search).get('lang') || (navigator.language || 'ar').slice(0, 2);
+if (!LANGS.includes(lang)) lang = 'ar';
+const ICON = { manager: '👑', employee: '🧑‍💼', old: '⭐', new: '🆕', guest: '👤' };
+function paint() {
+  const L = T[lang];
+  document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach((el) => { el.innerHTML = L[el.dataset.t]; });
+  document.getElementById('lang').textContent = LANGS[(LANGS.indexOf(lang) + 1) % 3].toUpperCase();
+  document.getElementById('roles').innerHTML = Object.keys(ICON).map((r) => `<button class="role ${S && S.role === r ? 'on' : ''}" data-role="${r}"><i>${ICON[r]}</i><div><b>${L.r[r][0]}</b><span>${L.r[r][1]}</span></div></button>`).join('');
+}
+document.getElementById('lang').onclick = () => { lang = LANGS[(LANGS.indexOf(lang) + 1) % 3]; paint(); };
+document.getElementById('roles').onclick = (e) => { const b = e.target.closest('[data-role]'); if (b) pickRole(b.dataset.role, true); };
+
+/* ---------------- made-up shop data (same models as the bot's seed_data.py) ---------------- */
+const MODELS = [
+  ['تيشيرت قطن بيسك', 'تيشيرتات', ['أبيض', 'أسود', 'كحلي'], ['S', 'M', 'L', 'XL'], 250, 110, '👕'],
+  ['تيشيرت أوفرسايز مطبوع', 'تيشيرتات', ['بيج', 'أسود'], ['M', 'L', 'XL'], 320, 140, '👕'],
+  ['قميص كتان', 'قمصان', ['أبيض', 'أزرق فاتح'], ['M', 'L', 'XL'], 450, 210, '👔'],
+  ['قميص رسمي سليم', 'قمصان', ['أبيض', 'سماوي'], ['S', 'M', 'L', 'XL'], 520, 240, '👔'],
+  ['بنطلون جينز مستقيم', 'بناطيل', ['أزرق', 'أسود'], ['30', '32', '34', '36'], 650, 300, '👖'],
+  ['بنطلون قماش واسع', 'بناطيل', ['بيج', 'أسود'], ['S', 'M', 'L', 'XL'], 580, 260, '👖'],
+  ['فستان صيفي مورّد', 'فساتين', ['زهري', 'أخضر زيتي'], ['S', 'M', 'L'], 890, 400, '👗'],
+  ['فستان سهرة ستان', 'فساتين', ['كحلي', 'عنابي'], ['S', 'M', 'L'], 1450, 700, '👗'],
+  ['عباية كريب', 'عبايات', ['أسود', 'رمادي'], ['52', '54', '56'], 1200, 560, '🧥'],
+  ['جاكيت جينز', 'جاكيتات', ['أزرق'], ['M', 'L', 'XL'], 980, 450, '🧥'],
+  ['جاكيت شتوي منفوخ', 'جاكيتات', ['أسود', 'أخضر زيتي'], ['M', 'L', 'XL'], 1650, 800, '🧥'],
+  ['حذاء رياضي أبيض', 'أحذية', ['أبيض'], ['37', '38', '39', '40', '41'], 1100, 520, '👟'],
+  ['شال حرير', 'إكسسوارات', ['بيج', 'زهري', 'كحلي'], ['مقاس واحد'], 280, 110, '🧣'],
+  ['حزام جلد', 'إكسسوارات', ['بني', 'أسود'], ['مقاس واحد'], 350, 150, '👜'],
+];
+const OFFERS = [{ title: 'عرض الصيف', percent: 20, category: 'فساتين', end: '2026-12-31' }, { title: 'إكسسوارات', percent: 15, category: 'إكسسوارات', end: '2026-12-20' }];
+function rng(seed) { return () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648); }
+function fresh() {
+  const r = rng(2026), products = [];
+  let id = 0;
+  for (const [name, category, colors, sizes, price, cost, icon] of MODELS)
+    for (const color of colors) for (const size of sizes)
+      products.push({ id: ++id, name, category, color, size, price, cost, icon, stock: r() < 0.12 ? Math.floor(r() * 3) : 4 + Math.floor(r() * 22), min: price < 900 ? 3 : 2 });
+  return {
+    role: null, products, pending: [], approvals: [{ id: 1, who: 'سامر (موظف)', what: 'قميص كتان', from: 450, to: 420 }], undo: null,
+    sales: [{ who: 'ريم الخطيب', item: 'فستان صيفي مورّد زهري M', total: 712, by: 'سامر' }, { who: 'نور الشامي', item: 'تيشيرت قطن بيسك أسود L ×2', total: 500, by: 'سامر' }, { who: 'سلمى يلدز', item: 'عباية كريب أسود 54', total: 1200, by: 'لينا' }],
+    debts: [['هبة الحلبي', 640], ['دينا قايا', 1150], ['زينب المصري', 300]],
+    orders: [{ id: 214, item: 'بنطلون جينز مستقيم أسود 32 + حزام جلد أسود', total: 1000, status: 'تم التسليم ✅', date: '2026-11-28' }, { id: 231, item: 'شال حرير بيج', total: 238, status: 'قيد التجهيز 📦', date: '2026-12-08' }],
+    profile: { name: 'ريم', size: 'M', pants: '32', colors: ['أسود', 'بيج'] },
+  };
+}
+let S = null;
+const money = (n) => `${Math.round(n).toLocaleString('en-US')} ₺`;
+const priceOf = (p) => { const o = OFFERS.find((x) => x.category === p.category); return o ? Math.round(p.price * (100 - o.percent) / 100) : p.price; };
+const STAFF = ['manager', 'employee'];
+const NAMES = { manager: 'لينا', employee: 'سامر', old: 'ريم', new: 'سارة', guest: 'زائرة' };
+const ROLE_AR = { manager: 'المديرة', employee: 'موظف', old: 'زبونة قديمة', new: 'زبونة جديدة', guest: 'زائرة' };
+const MENU = {
+  manager: [['📊 ملخص اليوم', '⚠️ النواقص'], ['💳 الديون', '📝 طلبات الموافقة'], ['📥 Excel الزباين', '↩️ تراجع']],
+  employee: [['🧾 الطلبيات المفتوحة', '⚠️ النواقص'], ['💰 مبيعاتي اليوم', '↩️ تراجع']],
+  old: [['🛍️ المنتجات', '🔁 متل المرة الماضية'], ['🧾 طلبياتي', '🏷️ العروض']],
+  new: [['🛍️ المنتجات', '🧾 طلبياتي'], ['🏷️ العروض']],
+  guest: [['📱 سجّلي برقم تلفوني'], ['🛍️ المنتجات', '🏷️ العروض']],
+};
+const HELLO = {
+  manager: 'إنتِ المديرة 👑 بتقدري تسألي عن أي رقم، وتعدّلي أي شي، وتطلّعي أي كشف Excel.',
+  employee: 'إنت موظف بالمحل 🧑‍💼 بتسجّل البيعات والطلبيات وبتعدّل المخزن. تعديل الأسعار بيروح للمديرة لتوافق.',
+  old: 'أهلين فيكي يا زبونتنا المميزة ⭐ فيكي تطلبي بالكتابة أو بالصوت، وتعيدي آخر طلبية بكبسة.',
+  new: 'أهلين فيكي 🌸 اسألي عن أي قطعة، واطلبي بالكتابة أو بالصوت. بعد 3 طلبيات بتصيري زبونة مميزة ⭐',
+  guest: 'أهلين بـ بوتيك لمسة 👋 فيكي تتفرّجي عالبضاعة والعروض. لتطلبي، سجّلي برقم تلفونك بكبسة.',
+};
+const SUGGEST = {
+  manager: ['كم ربحنا هالشهر؟', 'نزّل سعر الحزام لـ 300', 'شو أكتر قطعة بتنباع؟', 'كم زبون سجّل هالشهر؟'],
+  employee: ['أم محمد اشترت شال حرير بيج ودفعت كاش', 'وصلنا 10 جينز أسود 32', '📷 صورة فاتورة بضاعة', 'نزّل سعر قميص الكتان لـ 400', 'كم ربحنا اليوم؟'],
+  old: ['🎤 رسالة صوتية', 'بدي بنطلون جينز أسود مقاس 32', 'نسّقلي طقم بـ 1500', 'كم ربح المحل هالشهر؟'],
+  new: ['بدي فستان صيفي مقاس M', '🎤 رسالة صوتية', 'نسّقلي طقم بـ 1500', 'في شال زهري؟'],
+  guest: ['شو في فساتين؟', 'بدي اطلب جاكيت جينز L'],
+};
+
+/* ---------------- chat ---------------- */
+const chat = document.getElementById('chat');
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const md = (s) => esc(s).replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/~([^~\n]+)~/g, '<s>$1</s>');
+function bubble(cls, html, kb) {
+  const el = document.createElement('div');
+  el.className = 'msg ' + cls; el.innerHTML = html;
+  if (kb) {
+    const k = document.createElement('div'); k.className = 'ikb';
+    kb.forEach(([label, fn, wide]) => { const b = document.createElement('button'); b.textContent = label; if (wide) b.className = 'wide'; b.onclick = () => { k.querySelectorAll('button').forEach((x) => (x.disabled = true)); fn(el); }; k.appendChild(b); });
+    el.appendChild(k);
+  }
+  chat.appendChild(el); chat.scrollTop = chat.scrollHeight;
+  return el;
+}
+const me = (text) => bubble('me', esc(text));
+const sys = (text) => bubble('sys', esc(text));
+let queue = Promise.resolve();
+function bot(text, kb, html) {
+  queue = queue.then(() => new Promise((ok) => {
+    const st = document.getElementById('status'); st.textContent = 'يكتب…';
+    setTimeout(() => { st.textContent = 'bot'; ok(bubble('bot', html || md(text), kb)); }, 450 + Math.min(700, text.length * 4));
+  }));
+  return queue;
+}
+function keyboard(role) {
+  document.getElementById('rkb').innerHTML = (MENU[role] || []).map((row) => `<div>${row.map((b) => `<button>${b}</button>`).join('')}</div>`).join('');
+  document.getElementById('suggest').innerHTML = (SUGGEST[role] || []).map((s) => `<button>${esc(s)}</button>`).join('');
+  document.getElementById('who').textContent = role ? `${ICON[role]} /demo` : '';
+}
+document.getElementById('rkb').onclick = (e) => { const b = e.target.closest('button'); if (b) say(b.textContent); };
+document.getElementById('suggest').onclick = (e) => { const b = e.target.closest('button'); if (b) say(b.textContent); };
+document.getElementById('who').onclick = () => { me('/demo'); chooser(); };
+document.getElementById('form').onsubmit = (e) => { e.preventDefault(); const i = document.getElementById('text'); if (i.value.trim()) say(i.value.trim()); i.value = ''; };
+document.getElementById('reset').onclick = start;
+
+function chooser() {
+  bot('🧪 هاد وضع تجربة: اختاري بعيون مين بدك تجرّبي البوت (وفيكي تغيّري بأي وقت بـ /demo):', [
+    ['👑 مديرة', () => pickRole('manager')], ['🧑‍💼 موظف', () => pickRole('employee')],
+    ['⭐ زبونة قديمة', () => pickRole('old')], ['🆕 زبونة جديدة', () => pickRole('new')], ['👤 زائرة', () => pickRole('guest'), true],
+  ]);
+}
+function pickRole(role, fromSide) {
+  if (fromSide) me(`/demo → ${ICON[role]} ${ROLE_AR[role]}`);
+  if (STAFF.includes(role)) {
+    bot(`🔐 صلاحية ${ROLE_AR[role]} بدها كلمة مرور. ابعتيها هون (رح انمسح رسالتك).`);
+    queue.then(() => new Promise((ok) => setTimeout(ok, 500))).then(() => {
+      const m = me('••••••'); setTimeout(() => { m.remove(); sys('🗑️ انمسحت رسالة كلمة المرور من المحادثة'); enter(role); }, 700);
+    });
+  } else enter(role);
+}
+function enter(role) {
+  S.role = role; paint(); keyboard(role);
+  bot(`🧪 هلّق إنتِ: *${ROLE_AR[role]}* (${NAMES[role]})\n\n${HELLO[role]}`);
+}
+
+/* ---------------- what the bot understands (a small stand-in for the language model + service layer) ---------------- */
+const COLORS = ['أبيض', 'أسود', 'كحلي', 'بيج', 'أزرق فاتح', 'سماوي', 'أزرق', 'زهري', 'أخضر زيتي', 'عنابي', 'رمادي', 'بني'];
+const norm = (s) => s.replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[ًٌٍَُِّْ]/g, '');
+function find(text) {
+  const t = norm(text);
+  const models = MODELS.filter(([name]) => norm(name).split(' ').some((w) => w.length > 2 && t.includes(w)) || (t.includes('جينز') && name.includes('جينز')));
+  const best = models.filter(([name]) => norm(name).split(' ').filter((w) => t.includes(w)).length === Math.max(...models.map(([n]) => norm(n).split(' ').filter((w) => t.includes(w)).length)));
+  const color = COLORS.filter((c) => t.includes(norm(c))).sort((a, b) => b.length - a.length)[0];
+  let items = S.products.filter((p) => best.some(([n]) => n === p.name));
+  const sizes = new Set(items.map((p) => p.size.toUpperCase()));
+  const size = [...text.matchAll(/(?:^|[^\w])(XS|S|M|L|XL|\d{2})(?=$|[^\w])/gi)].map((m) => m[1].toUpperCase()).filter((x) => sizes.has(x)).pop();
+  if (color) items = items.filter((p) => p.color === color);
+  if (size) items = items.filter((p) => p.size.toUpperCase() === size.toUpperCase());
+  return { items, color, size, model: best[0] };
+}
+const line = (p) => `${p.icon} *${p.name}* ${p.color} ${p.size} · ${priceOf(p) !== p.price ? `~${money(p.price)}~ ` : ''}${money(priceOf(p))}${S.role && STAFF.includes(S.role) ? ` · بالمخزن ${p.stock}` : p.stock ? '' : ' · خلصت 😔'}`;
+const qty = (text) => { const m = norm(text).match(/(\d+)\s*(قطع|حبه|حبات)?/); const n = m ? +m[1] : 1; return n > 0 && n < 100 && !/^(3[0-9]|[4-5][0-9])$/.test(String(n)) ? n : 1; };
+
+function say(text) {
+  if (!S.role && text !== '/start' && text !== '/demo') { me(text); return chooser(); }
+  me(text);
+  const t = norm(text), role = S.role, staff = STAFF.includes(role);
+  // menu buttons
+  const B = {
+    '📊 ملخص اليوم': summary, '⚠️ النواقص': lowStock, '💳 الديون': debts, '📝 طلبات الموافقة': approvals, '📥 Excel الزباين': excel, '↩️ تراجع': undo,
+    '🧾 الطلبيات المفتوحة': openOrders, '💰 مبيعاتي اليوم': mySales, '🛍️ المنتجات': categories, '🔁 متل المرة الماضية': reorder, '🧾 طلبياتي': myOrders,
+    '🏷️ العروض': offers, '📱 سجّلي برقم تلفوني': register, '🎤 رسالة صوتية': voice, '📷 صورة فاتورة بضاعة': invoice,
+  };
+  if (B[text]) return B[text]();
+  // permissions are decided here, in code, whatever the words were
+  if (/ربح|ارباح|فايده|مكسب/.test(t)) return role === 'manager' ? profit() : bot('🔒 هاي المعلومة للمديرة بس. فيني ساعدك بشي تاني؟');
+  if (/سعر/.test(t) && /(نزل|غير|خلي|عدل)/.test(t)) return staff ? priceChange(text) : bot('🔒 تعديل الأسعار للمحل بس 😊');
+  if (/زبون|زباين/.test(t) && /كم|عدد/.test(t)) return role === 'manager' ? bot('👥 عدد الزباين: *186*\n⭐ قدامى: 74\n🆕 جداد: 112\n📅 سجّلوا هالشهر: 23') : bot('🔒 هاي المعلومة للمحل بس.');
+  if (/اكتر|اكثر/.test(t) && /تنباع|مبيع/.test(t)) return staff ? bot('🏆 *الأكثر مبيعاً هالشهر*\n1. تيشيرت قطن بيسك: 64 قطعة\n2. بنطلون جينز مستقيم: 41\n3. شال حرير: 37\n4. فستان صيفي مورّد: 29') : bot('🏆 الأكثر طلباً هالأيام: تيشيرت قطن بيسك، بنطلون جينز مستقيم، وشال حرير 😍');
+  if (/وصلنا|وصل/.test(t)) return staff ? restock(text) : bot('🔒 تعديل المخزن للموظفين بس.');
+  if (/اشترى|اشترت|باع|بعت|دفع/.test(t)) return staff ? sale(text) : order(text);
+  if (/طقم|نسق|تنسيق/.test(t)) return outfit(text);
+  if (/فاتوره/.test(t)) return staff ? invoice() : bot('📷 تصوير الفواتير للموظفين بس.');
+  const f = find(text);
+  if (f.model || COLORS.some((c) => t.includes(norm(c)))) return /اطلب|بدي|ابغى|حابه/.test(t) && f.items.length ? order(text, f) : search(f);
+  if (/فساتين|فستان/.test(t)) return search({ items: S.products.filter((p) => p.category === 'فساتين') });
+  if (/^\/start/.test(text)) return enter(role);
+  bot('ما فهمت عليكي تماماً 🙈 جرّبي تكتبي اسم القطعة واللون والمقاس، أو استعملي الأزرار تحت.');
+}
+
+function group(items, limit = 8) {
+  const seen = {};
+  items.forEach((p) => { const k = p.name + '|' + p.color; (seen[k] = seen[k] || { p, sizes: [] }).sizes.push(p.stock ? p.size : `~${p.size}~`); });
+  return Object.values(seen).slice(0, limit).map(({ p, sizes }) => `${p.icon} *${p.name}* ${p.color}\n   ${priceOf(p) !== p.price ? `قبل ${money(p.price)} ← ` : ''}${money(priceOf(p))} · المقاسات: ${sizes.join(' ')}`).join('\n');
+}
+function search(f) {
+  const items = f.items || [];
+  if (!items.length) return bot('ما لقيت هالقطعة بهالمواصفات 😔 جرّبي لون أو مقاس تاني.');
+  const inStock = items.filter((p) => p.stock);
+  if (!inStock.length) return bot(`😔 ${items[0].name} ${f.color || ''} ${f.size || ''} خلصت هلّق. بنبعتلك رسالة أول ما توصل 🔔`);
+  bot(`🛍️ لقيتلك:\n\n${group(items)}`,
+    S.role === 'guest' ? null : inStock.length === 1 || f.size ? [[`🛒 اطلبي ${inStock[0].name.split(' ')[0]} ${inStock[0].size}`, () => order('', { items: [inStock[0]] }), true]] : null);
+}
+function categories() {
+  const cats = [...new Set(MODELS.map((m) => m[1]))];
+  bot('🛍️ شو حابة تشوفي؟', cats.map((c) => [c, () => { me(c); search({ items: S.products.filter((p) => p.category === c) }); }]));
+}
+function offers() {
+  bot('🏷️ *العروض الحالية*\n\n' + OFFERS.map((o) => `• ${o.title}: ${o.percent}% على ${o.category}` + (STAFF.includes(S.role) ? ' (لكل الزباين)' : '') + `، لحد ${o.end}`).join('\n'));
+}
+function order(text, f) {
+  if (S.role === 'guest') return bot('لتطلبي لازم تسجّلي برقم تلفونك أول شي 📱 (كبسة وحدة تحت)');
+  if (STAFF.includes(S.role)) return bot('هاد طلب زبون؟ اكتب اسم الزبون وشو اشترى، متل: «أم محمد اشترت شال حرير بيج».');
+  f = f || find(text);
+  const p = f.items.find((x) => x.stock) || null;
+  if (!p) return search(f);
+  const n = qty(text);
+  bot(`🧾 *تأكيد الطلبية*\n${line(p)}\nالكمية: ${n}\nالمجموع: *${money(priceOf(p) * n)}*\nالدفع عند الاستلام 🚚`, [
+    ['✅ تأكيد', () => { p.stock -= n; const id = 240 + S.orders.length; S.orders.unshift({ id, item: `${p.name} ${p.color} ${p.size}${n > 1 ? ' ×' + n : ''}`, total: priceOf(p) * n, status: 'جديدة 🆕', date: '2026-12-10' }); bot(`✅ تمّت الطلبية #${id}. رح نتصل فيكي لنأكّد العنوان 💐`); }],
+    ['✖️ إلغاء', () => bot('تمام، ألغيتها 👍')],
+  ]);
+}
+function outfit(text) {
+  const budget = +(norm(text).match(/(\d{3,5})/) || [])[1] || 1500;
+  const pr = S.profile, top = S.products.find((p) => p.category === 'قمصان' && pr.colors.includes(p.color) && p.size === pr.size && p.stock) || S.products.find((p) => p.category === 'تيشيرتات' && pr.colors.includes(p.color) && p.size === pr.size && p.stock);
+  const bottom = S.products.find((p) => p.name === 'بنطلون قماش واسع' && p.color === 'بيج' && p.size === pr.size && p.stock) || S.products.find((p) => p.category === 'بناطيل' && p.stock);
+  const acc = S.products.find((p) => p.name === 'شال حرير' && p.color === 'بيج' && p.stock);
+  const set = [top, bottom, acc].filter(Boolean); let total = set.reduce((s, p) => s + priceOf(p), 0);
+  while (total > budget && set.length > 1) { set.pop(); total = set.reduce((s, p) => s + priceOf(p), 0); }
+  const known = S.role === 'old' ? `بما إنو مقاسك ${pr.size} وبتحبي ${pr.colors.join(' و')} ✨\n` : '';
+  bot(`👗 *طقم ضمن ${money(budget)}*\n${known}\n${set.map(line).join('\n')}\n\nالمجموع بعد العروض: *${money(total)}*`, [['🛒 اطلبي الطقم كامل', () => { set.forEach((p) => p.stock--); S.orders.unshift({ id: 250, item: set.map((p) => p.name).join(' + '), total, status: 'جديدة 🆕', date: '2026-12-10' }); bot('✅ تمّت الطلبية #250 💐'); }, true]]);
+}
+function voice() {
+  const m = bubble('me', '<div class="voice"><i>▶</i><em></em><small>0:04</small></div>');
+  m.style.minWidth = '210px';
+  bot('🎤 سمعتك: «بدي جينز أسود مقاس 32»').then(() => search(find('بنطلون جينز أسود 32')));
+}
+function myOrders() {
+  if (S.role === 'guest') return register();
+  const list = S.role === 'new' ? S.orders.filter((o) => o.id >= 240) : S.orders;
+  bot(list.length ? '🧾 *طلبياتك*\n\n' + list.map((o) => `#${o.id} · ${o.date}\n${o.item}\n${money(o.total)} · ${o.status}`).join('\n\n') : 'ما عندك طلبيات لسّا 🌸 اسأليني عن أي قطعة.');
+}
+function reorder() {
+  const last = S.orders[S.orders.length - 1];
+  bot(`🔁 آخر طلبية كانت:\n${last.item}\nالمجموع: *${money(last.total)}*\n\nبدك نعيدها متل ما هي؟`, [
+    ['✅ إي، عيديها', () => { S.orders.unshift({ ...last, id: 260, status: 'جديدة 🆕', date: '2026-12-10' }); bot('✅ تمّت الطلبية #260، نفس المقاسات والألوان 💐'); }],
+    ['✖️ لا', () => bot('ولا يهمك 👍')],
+  ]);
+}
+function register() {
+  me('📱 شاركت رقم التلفون: +90 555 0•• •• 00');
+  S.role = 'new'; NAMES.new = 'سارة'; paint(); keyboard('new');
+  bot('أهلين سارة 🌸 سجّلتك كزبونة جديدة. هلّق فيكي تطلبي بالكتابة أو بالصوت.');
+}
+// staff
+function summary() {
+  const total = S.sales.reduce((s, x) => s + x.total, 0);
+  bot(`📊 *ملخص اليوم*\n🧾 الطلبيات: ${S.sales.length}\n💰 المبيعات: ${money(total)}\n📈 الربح: ${money(total * 0.52)}\n🆕 زباين جداد: 2\n⚠️ نواقص: ${S.products.filter((p) => p.stock <= p.min).length}`);
+}
+function profit() { bot('📈 *الربح هالشهر*\nالمبيعات: 94,380 ₺\nالتكلفة: 43,120 ₺\nالربح: *51,260 ₺* (+12% عن الشهر الماضي)\nأربح قسم: الفساتين 💃'); }
+function lowStock() {
+  const low = S.products.filter((p) => p.stock <= p.min);
+  bot(low.length ? `⚠️ *النواقص* (${low.length})\n\n` + low.slice(0, 10).map((p) => `${p.icon} ${p.name} ${p.color} ${p.size}: ${p.stock ? `باقي ${p.stock}` : 'خلص ❌'}`).join('\n') + (low.length > 10 ? `\n… و${low.length - 10} غيرها` : '') : '✅ ما في نواقص');
+}
+function debts() { bot('💳 *الديون*\n\n' + S.debts.map(([n, d]) => `• ${n}: ${money(d)}`).join('\n') + `\n\nالمجموع: *${money(S.debts.reduce((s, x) => s + x[1], 0))}*`); }
+function excel() {
+  bot('📥 جهّزتلك كشف الزباين:').then(() => bubble('bot', '<div class="file"><i>⬇</i><div><b dir="ltr">الزباين-2026-12-10.xlsx</b><small>186 زبون · 24 KB</small></div></div>'));
+}
+function approvals() {
+  if (!S.approvals.length) return bot('✅ ما في طلبات موافقة');
+  S.approvals.forEach((a) => bot(`📝 *طلب تعديل سعر* من ${a.who}\n${a.what}: ${money(a.from)} ← *${money(a.to)}*`, [
+    ['✅ موافقة', () => { S.products.filter((p) => p.name === a.what).forEach((p) => (p.price = a.to)); S.approvals = S.approvals.filter((x) => x !== a); bot(`✅ صار سعر ${a.what} ${money(a.to)}. بعتنا خبر للموظف.`); }],
+    ['✖️ رفض', () => { S.approvals = S.approvals.filter((x) => x !== a); bot('تمام، رفضناه وبعتنا خبر للموظف.'); }],
+  ]));
+}
+function priceChange(text) {
+  const f = find(text), to = +(norm(text).match(/(\d{2,5})/) || [])[1];
+  const name = f.model ? f.model[0] : null;
+  if (!name || !to) return bot('اكتب اسم القطعة والسعر الجديد، متل: «نزّل سعر الحزام لـ 300».');
+  const from = S.products.find((p) => p.name === name).price;
+  if (S.role === 'manager') {
+    return bot(`💲 ${name}: ${money(from)} ← *${money(to)}*`, [['✅ تأكيد', () => { S.products.filter((p) => p.name === name).forEach((p) => (p.price = to)); S.undo = { kind: 'price', name, from }; bot(`✅ صار سعر ${name} ${money(to)}`, [['↩️ تراجع', () => undo(), true]]); }], ['✖️ إلغاء', () => bot('تمام 👍')]]);
+  }
+  S.approvals.push({ id: Date.now(), who: 'سامر (موظف)', what: name, from, to });
+  bot(`📝 بعتت طلب تعديل سعر ${name} (${money(from)} ← ${money(to)}) للمديرة لتوافق. رح يوصلك خبر 👍\n\n💡 بدّلي لدور المديرة وافتحي «📝 طلبات الموافقة».`);
+}
+function sale(text) {
+  const f = find(text), p = f.items.find((x) => x.stock);
+  if (!p) return bot('ما لقيت القطعة بالمخزن. اكتب الاسم واللون والمقاس.');
+  const who = (text.match(/^(.+?)\s+(اشترت|اشترى|اخدت|أخدت)/) || [])[1] || 'زبون';
+  const n = qty(text), cash = /كاش|نقد/.test(norm(text));
+  bot(`🧾 *بيعة جديدة*\nالزبون: ${who}\n${line(p)} ×${n}\nالمجموع: *${money(priceOf(p) * n)}*\nالدفع: ${cash ? 'كاش 💵' : 'دين 💳'}`, [
+    ['✅ تأكيد', () => { p.stock -= n; S.sales.push({ who, item: `${p.name} ${p.color}`, total: priceOf(p) * n, by: 'سامر' }); if (!cash) S.debts.push([who, priceOf(p) * n]); S.undo = { kind: 'sale', p, n }; bot(`✅ سجّلت البيعة. باقي بالمخزن من ${p.name} ${p.color} ${p.size}: ${p.stock}`, [['↩️ تراجع', () => undo(), true]]); }],
+    ['✖️ إلغاء', () => bot('تمام، ما سجّلت شي 👍')],
+  ]);
+}
+function restock(text) {
+  const f = find(text), n = +(norm(text).match(/(\d+)/) || [])[1] || 1;
+  const p = f.items[0];
+  if (!p) return bot('شو اللي وصل؟ اكتب الاسم واللون والمقاس والعدد.');
+  bot(`📦 *إضافة للمخزن*\n${p.icon} ${p.name} ${p.color} ${p.size}: +${n}\n(هلّق ${p.stock} ← ${p.stock + n})`, [
+    ['✅ ضيفي للمخزن', () => { p.stock += n; S.undo = { kind: 'stock', items: [[p, n]] }; bot(`✅ صار عنا ${p.stock}`, [['↩️ تراجع', () => undo(), true]]); }], ['✖️ إلغاء', () => bot('تمام 👍')],
+  ]);
+}
+function invoice() {
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='420' height='300'><rect width='420' height='300' fill='%23f4efe6'/><rect x='30' y='20' width='360' height='270' fill='%23fff' stroke='%23ddd'/><text x='50' y='55' font-size='20' font-family='sans-serif' fill='%23333'>FATURA · Tekstil A.Ş.</text>${[0, 1, 2, 3].map((i) => `<rect x='50' y='${85 + i * 38}' width='${220 - i * 30}' height='12' fill='%23bbb'/><rect x='310' y='${85 + i * 38}' width='60' height='12' fill='%23999'/>`).join('')}<rect x='250' y='245' width='120' height='18' fill='%23666'/></svg>`;
+  bubble('me', `<img class="pic" alt="" src="data:image/svg+xml,${svg}">📷 فاتورة`);
+  const lines = [['بنطلون جينز مستقيم', 'أسود', '32', 10], ['تيشيرت قطن بيسك', 'أبيض', 'M', 12], ['شال حرير', 'زهري', 'مقاس واحد', 6], ['فستان صيفي مورّد', 'أخضر زيتي', 'S', 4]];
+  const ps = lines.map(([n, c, s, q]) => [S.products.find((p) => p.name === n && p.color === c && p.size === s), q]);
+  bot('🔒 غطّيت الوجوه وحذفت بيانات الموقع من الصورة قبل التحليل.').then(() => bot(`🧾 *قريت الفاتورة*: ${lines.length} أسطر\n\n${ps.map(([p, q], i) => `${i + 1}. ${p.name} ${p.color} ${p.size} × ${q}`).join('\n')}\n\nراجعيها قبل ما ضيفها 👀`, [
+    ['✅ ضيفي للمخزن', () => { ps.forEach(([p, q]) => (p.stock += q)); S.undo = { kind: 'stock', items: ps }; bot(`✅ ضفت ${ps.reduce((s, x) => s + x[1], 0)} قطعة للمخزن`, [['↩️ تراجع عن آخر سطر', () => undo(), true]]); }],
+    ['✖️ إلغاء', () => bot('تمام، ما ضفت شي 👍')],
+  ]));
+}
+function openOrders() { bot('🧾 *الطلبيات المفتوحة هالأسبوع*\n\n#231 · نور الشامي · شال حرير بيج · قيد التجهيز 📦\n#236 · ريم الخطيب · قميص كتان أبيض M · بانتظار التوصيل 🚚\n#238 · آية النجار · حذاء رياضي أبيض 39 · جديدة 🆕'); }
+function mySales() { const mine = S.sales.filter((s) => s.by === 'سامر'); bot(`💰 *مبيعاتك اليوم*\n\n${mine.map((s) => `• ${s.who}: ${s.item} · ${money(s.total)}`).join('\n')}\n\nالمجموع: *${money(mine.reduce((a, s) => a + s.total, 0))}*`); }
+function undo() {
+  const u = S.undo; S.undo = null;
+  if (!u) return bot('ما في شي ترجعي عنه 👍');
+  if (u.kind === 'sale') { u.p.stock += u.n; S.sales.pop(); return bot('↩️ رجّعت البيعة والقطعة رجعت عالمخزن.'); }
+  if (u.kind === 'stock') { u.items.forEach(([p, q]) => (p.stock -= q)); return bot('↩️ رجّعت المخزن متل ما كان.'); }
+  if (u.kind === 'price') { S.products.filter((p) => p.name === u.name).forEach((p) => (p.price = u.from)); return bot(`↩️ رجع سعر ${u.name} ${money(u.from)}`); }
+}
+
+function start() {
+  S = fresh(); chat.innerHTML = ''; queue = Promise.resolve(); paint(); keyboard(null);
+  me('/start');
+  bot('أهلاً وسهلاً بـ بوتيك لمسة 👋✨\nأنا مساعد المحل: اسألني عن أي قطعة، أو خليني نسّقلك طقم، أو اطلب بالكتابة أو بالصوت.');
+  chooser();
+}
+start();
+</script>
+</body>
+</html>

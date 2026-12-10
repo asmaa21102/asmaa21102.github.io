@@ -1,0 +1,5 @@
+[
+  {"file": "dog.glb", "name": "Shiba Inu", "author": "Quaternius", "license": "CC0 1.0 (Public Domain)", "source": "https://poly.pizza/m/y4wdQpg767", "animations": ["Idle", "Idle_2", "Idle_2_HeadLow", "Walk", "Gallop", "Gallop_Jump", "Jump_ToIdle", "Eating", "Attack", "Death", "Idle_HitReact_Left", "Idle_HitReact_Right"]},
+  {"file": "cat.glb", "name": "Cat", "author": "Quaternius", "license": "CC0 1.0 (Public Domain)", "source": "https://poly.pizza/m/qKICY6xla2", "animations": ["Idle", "Idle_Eating", "Walk", "Run", "Jump_Start", "Jump_Loop", "Headbutt", "Death"]},
+  {"file": "bird.glb", "name": "Bird", "author": "Quaternius", "license": "CC0 1.0 (Public Domain)", "source": "https://poly.pizza/m/gYYC0gYMnw", "animations": []}
+]

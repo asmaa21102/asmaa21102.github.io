@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+  <script>(function(){var l=location;if(l.pathname.slice(-11)==="/index.html")history.replaceState(null,"",l.pathname.slice(0,-10)+l.search+l.hash);var p=new URLSearchParams(l.search).get("__p");if(p&&p.charAt(0)==="/")history.replaceState(null,"","/live/petworld"+p);})()</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="PetWorld: everything your pet needs, all in one world. Shop, adopt, and discover PetVision." />
+    <link rel="icon" href="/live/petworld/favicon.svg" type="image/svg+xml" />
+    <title>PetWorld – A Happier World for Every Pet</title>
+    <script>
+      // Set the saved language direction and day/night mode before the page paints (no flash).
+      try {
+        var t = localStorage.getItem('petworld-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        document.documentElement.dataset.theme = t
+        document.documentElement.style.colorScheme = t
+        var l = localStorage.getItem('petworld-lang') || (navigator.language || 'en').slice(0, 2)
+        if (l === 'ar' || l === 'tr') document.documentElement.lang = l
+        if (l === 'ar') document.documentElement.dir = 'rtl'
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="/live/petworld/assets/index-VQV3Q2O4.js"></script>
+    <link rel="stylesheet" crossorigin href="/live/petworld/assets/index-DG0EnOpG.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  <div id="pw-demo" style="position:fixed;z-index:9999;inset-inline-start:12px;bottom:12px;max-width:340px;background:#12352b;color:#fff;font:13px/1.5 system-ui,sans-serif;padding:10px 34px 10px 12px;border-radius:12px;box-shadow:0 6px 24px #0003">
+  <button aria-label="close" onclick="this.parentNode.remove();sessionStorage.setItem('pw-demo-x',1)" style="position:absolute;top:4px;inset-inline-end:6px;background:none;border:0;color:#fff;font-size:18px;cursor:pointer">×</button>
+  <span id="pw-demo-t"></span><br><code dir="ltr" style="color:#9ff0c6">admin@petworld.demo · petworld123</code></div>
+  <script>(function(){if(sessionStorage.getItem('pw-demo-x')){document.getElementById('pw-demo').remove();return}
+  var l=localStorage.getItem('petworld-lang')||'en',T={en:'Demo version: data stays in your browser. Admin dashboard:',ar:'نسخة تجريبية: البيانات تُحفظ في متصفحك فقط. لوحة الإدارة:',tr:'Demo sürümü: veriler yalnızca tarayıcınızda kalır. Yönetim paneli:'};
+  document.getElementById('pw-demo-t').textContent=T[l]||T.en;if(l==='ar')document.getElementById('pw-demo').dir='rtl'})()</script>
+</body>
+</html>
